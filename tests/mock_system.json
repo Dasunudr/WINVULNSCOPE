@@ -1,0 +1,40 @@
+{
+  "os": {
+    "os_name": "Microsoft Windows 10 Enterprise",
+    "version": "10.0.14393",
+    "build": "14393",
+    "architecture": "64-bit"
+  },
+  "software": [
+    {
+      "name": "Google Chrome",
+      "version": "100.0.4896.75",
+      "publisher": "Google LLC"
+    },
+    {
+      "name": "WinRAR",
+      "version": "6.10",
+      "publisher": "RARLAB"
+    },
+    {
+      "name": "Apache Log4j",
+      "version": "2.14.1",
+      "publisher": "Apache Software Foundation"
+    }
+  ],
+  "patches": [
+    {
+      "id": "KB5094135",
+      "description": "Security Update",
+      "installed_on": "2026-06-15"
+    }
+  ],
+  "services": [
+    {
+      "name": "Spooler",
+      "display_name": "Print Spooler",
+      "status": "Running",
+      "start_type": "Automatic"
+    }
+  ]
+}

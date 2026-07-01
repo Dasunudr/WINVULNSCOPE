@@ -1,0 +1,21 @@
+{
+    "simulation_mode": false,
+    "mock_file_path": "tests/mock_system.json",
+    "export_dir": "reports",
+    "nvd_api_key": "",
+    "notifications": {
+        "desktop_enabled": true,
+        "email_enabled": false,
+        "smtp_server": "smtp.gmail.com",
+        "smtp_port": 587,
+        "sender_email": "",
+        "sender_password": "",
+        "receiver_email": ""
+    },
+    "background_scan": {
+        "enabled": false,
+        "interval_minutes": 2,
+        "daily_report_enabled": false,
+        "daily_report_time": "18:00"
+    }
+}

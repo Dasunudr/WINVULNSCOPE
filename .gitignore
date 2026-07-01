@@ -1,0 +1,30 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# IDE files
+.vscode/
+.idea/
+
+# Database files
+data/*.db
+data/*.sqlite
+
+# User document backups & Office files
+~$*
+*.docx
+
+# Generated reports
+reports/*.html
+reports/*.json
+reports/*.pdf
+!reports/.gitkeep

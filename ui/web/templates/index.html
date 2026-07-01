@@ -1,0 +1,381 @@
+<!-- ui/web/templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinVulnScope - Explainable Vulnerability Scanner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area" style="background-color: white; border-radius: 8px; padding: 0.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                <img src="/static/img/logo.png" alt="WinVulnScope Logo" style="max-width: 100%; height: 36px; object-fit: contain;">
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item trigger-scan-view" data-target="scan">
+                    <span class="icon">🔍</span> Scan PC
+                </a>
+                <a href="#" class="nav-item" data-target="inventory">
+                    <span class="icon">🖥️</span> System Inventory
+                </a>
+                <a href="#" class="nav-item" data-target="settings">
+                    <span class="icon">⚙️</span> Hardening & Settings
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="server-status">
+                    <span class="status-dot online"></span> Web Server Active
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 id="page-title">Security Dashboard</h1>
+                    <p id="page-desc">Overview of your system's current exposure</p>
+                </div>
+                <div class="header-right">
+                    <span class="scan-mode-badge" id="global-mode-badge">Simulation Mode</span>
+                </div>
+            </header>
+
+            <!-- VIEW CONTAINER -->
+            <div class="view-container">
+                
+                <!-- VIEW 1: DASHBOARD -->
+                <section class="view-panel active" id="view-dashboard">
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card critical">
+                            <div class="stat-value" id="stat-critical">0</div>
+                            <div class="stat-label">Critical Risks</div>
+                        </div>
+                        <div class="stat-card high">
+                            <div class="stat-value" id="stat-high">0</div>
+                            <div class="stat-label">High Risks</div>
+                        </div>
+                        <div class="stat-card medium">
+                            <div class="stat-value" id="stat-medium">0</div>
+                            <div class="stat-label">Medium Risks</div>
+                        </div>
+                        <div class="stat-card low">
+                            <div class="stat-value" id="stat-low">0</div>
+                            <div class="stat-label">Low Risks</div>
+                        </div>
+                        <div class="stat-card mitigated">
+                            <div class="stat-value" id="stat-mitigated">0</div>
+                            <div class="stat-label">Mitigated Threats</div>
+                        </div>
+                    </div>
+
+                    <!-- Snapshot Panels -->
+                    <div class="dashboard-panels">
+                        <div class="panel-card os-snap">
+                            <h3>Target Environment Profile</h3>
+                            <div class="sys-spec-list">
+                                <div class="spec-row"><strong>Operating System:</strong> <span id="snap-os-name">-</span></div>
+                                <div class="spec-row"><strong>OS Build Number:</strong> <span id="snap-os-build">-</span></div>
+                                <div class="spec-row"><strong>Architecture:</strong> <span id="snap-os-arch">-</span></div>
+                                <div class="spec-row"><strong>Installed Applications:</strong> <span id="snap-sw-count">-</span></div>
+                                <div class="spec-row"><strong>Applied Hotfixes:</strong> <span id="snap-patch-count">-</span></div>
+                                <div class="spec-row"><strong>Active Services:</strong> <span id="snap-svc-count">-</span></div>
+                            </div>
+                        </div>
+                        
+                        <div class="panel-card alerts-list-card">
+                            <h3>Vulnerability Overview</h3>
+                            <div class="dashboard-vuln-list" id="dash-vuln-summary">
+                                <p class="placeholder-text">Run a scan to see your system's exposure profile.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: SCAN PAGE (Double column) -->
+                <section class="view-panel" id="view-scan">
+                    <div class="scan-grid">
+                        <!-- Left Column: Scan Trigger & Progress -->
+                        <div class="scan-left-pane">
+                            <div class="control-card">
+                                <h3>Vulnerability Assessment Engine</h3>
+                                <p class="help-text">Analyze Registry configurations, hotfixes, Spooler services, and packages locally.</p>
+                                
+                                <button class="btn btn-primary btn-large" id="btn-start-scan">
+                                    🚀 START SYSTEM ASSESSMENT
+                                </button>
+                                
+                                <div class="scan-progress-box" id="scan-progress-box" style="display: none;">
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="scan-progress-fill"></div>
+                                    </div>
+                                    <span class="progress-percentage" id="scan-progress-percentage">0%</span>
+                                    <div class="progress-step-text" id="scan-progress-status">Initializing scanner...</div>
+                                </div>
+                            </div>
+                            
+                            <div class="control-card report-exports-card" id="export-card" style="display: none;">
+                                <h3>Export Assessment Summary</h3>
+                                <div class="export-btn-group">
+                                    <button class="btn btn-secondary" onclick="exportReport('html')">Export HTML</button>
+                                    <button class="btn btn-secondary" onclick="exportReport('pdf')">Export PDF</button>
+                                    <button class="btn btn-secondary" onclick="exportReport('json')">Export JSON</button>
+                                </div>
+                                <span class="export-status-msg" id="export-status-msg"></span>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Findings Listing -->
+                        <div class="scan-right-pane">
+                            <div class="findings-header">
+                                <h3>Active Exposure Profile</h3>
+                                <div class="filter-controls">
+                                    <button class="filter-chip active" onclick="filterFindings('all')">All</button>
+                                    <button class="filter-chip" onclick="filterFindings('Critical')">Critical</button>
+                                    <button class="filter-chip" onclick="filterFindings('High')">High</button>
+                                    <button class="filter-chip" onclick="filterFindings('Mitigated')">Mitigated</button>
+                                </div>
+                            </div>
+                            
+                            <div class="findings-list" id="findings-list-container">
+                                <p class="placeholder-text">Click "Start System Assessment" to initiate the scanning engine.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: SYSTEM INVENTORY -->
+                <section class="view-panel" id="view-inventory">
+                    <div class="inventory-controls">
+                        <div class="sub-tab-group">
+                            <button class="sub-tab active" data-sub="software">Installed Software</button>
+                            <button class="sub-tab" data-sub="hotfixes">Applied Hotfixes</button>
+                            <button class="sub-tab" data-sub="services">Active Services</button>
+                        </div>
+                        <input type="text" class="search-box" id="inventory-search" placeholder="Search components...">
+                    </div>
+                    
+                    <div class="inventory-grid-container">
+                        <!-- Software Table -->
+                        <div class="inventory-table-wrapper active" id="inv-software">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Application Name</th>
+                                        <th>Version</th>
+                                        <th>Publisher</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-software">
+                                    <tr><td colspan="3" class="tbl-placeholder">No inventory data. Run a scan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Hotfixes Table -->
+                        <div class="inventory-table-wrapper" id="inv-hotfixes">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Hotfix ID</th>
+                                        <th>Description</th>
+                                        <th>Installed On</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-hotfixes">
+                                    <tr><td colspan="3" class="tbl-placeholder">No inventory data. Run a scan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Services Table -->
+                        <div class="inventory-table-wrapper" id="inv-services">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Service Name</th>
+                                        <th>Display Name</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-services">
+                                    <tr><td colspan="3" class="tbl-placeholder">No inventory data. Run a scan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: SETTINGS PANEL -->
+                <section class="view-panel" id="view-settings">
+                    <div class="settings-grid">
+                        
+                        <!-- General / Scanning Mode Card -->
+                        <div class="settings-card">
+                            <h3>Assessment Configuration</h3>
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setting-sim-mode">
+                                    <span class="checkmark"></span>
+                                    Enable Simulation Mode (Mock Profile Assessment)
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-mock-path">Mock System JSON File Path:</label>
+                                <input type="text" id="setting-mock-path" placeholder="e.g. tests/mock_system.json">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-export-dir">Reports Export Folder Path:</label>
+                                <input type="text" id="setting-export-dir" placeholder="e.g. reports">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-api-key">NVD REST API Key (Optional):</label>
+                                <input type="password" id="setting-api-key" placeholder="Enter NVD Developer API Key">
+                            </div>
+                            <button class="btn btn-secondary btn-small" id="btn-sync-nvd">
+                                🔄 Manual NVD Cache Sync
+                            </button>
+                        </div>
+                        
+                        <!-- SMTP / Alerts Configuration -->
+                        <div class="settings-card">
+                            <h3>Email & Desktop Notifications (SMTP)</h3>
+                            <div class="form-group row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setting-toast-enabled">
+                                    <span class="checkmark"></span>
+                                    Enable Windows Desktop Toast Notifications
+                                </label>
+                            </div>
+                            <div class="form-group row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setting-email-enabled">
+                                    <span class="checkmark"></span>
+                                    Enable Automated Email Alerts
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-smtp-server">SMTP Server Host Address:</label>
+                                <input type="text" id="setting-smtp-server" placeholder="e.g. smtp.gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-smtp-port">SMTP Server Connection Port:</label>
+                                <input type="number" id="setting-smtp-port" placeholder="e.g. 587">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-sender-email">Sender Email Account Address:</label>
+                                <input type="email" id="setting-sender-email" placeholder="e.g. alerts@company.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-sender-password">Sender Password / App Key:</label>
+                                <input type="password" id="setting-sender-password" placeholder="SMTP Password">
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-receiver-email">Recipient Notification Address:</label>
+                                <input type="email" id="setting-receiver-email" placeholder="e.g. admin@company.com">
+                            </div>
+                            <button class="btn btn-secondary btn-small" id="btn-test-email">
+                                ✉️ Send Test Connection Alert
+                            </button>
+                        </div>
+                        
+                        <!-- Background Scan / Scheduling Card -->
+                        <div class="settings-card">
+                            <h3>Background Audits & Daily Reports</h3>
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setting-bg-enabled">
+                                    <span class="checkmark"></span>
+                                    Enable Background Scanning Scheduler
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-bg-interval">Audit Scan Loop Frequency (Minutes):</label>
+                                <input type="number" id="setting-bg-interval" placeholder="e.g. 24" min="1">
+                            </div>
+                            <hr class="card-divider">
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setting-daily-report">
+                                    <span class="checkmark"></span>
+                                    Email Daily PDF Assessment Digest
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-daily-time">Schedule Report Dispatch Time (HH:MM):</label>
+                                <input type="text" id="setting-daily-time" placeholder="e.g. 18:00">
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="settings-footer">
+                        <button class="btn btn-primary" id="btn-save-settings">
+                            💾 APPLY ALL CONFIGURATIONS
+                        </button>
+                        <span class="settings-status-msg" id="settings-status-msg"></span>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- EXPLAINABLE FINDINGS MODAL OVERLAY -->
+    <div class="modal-overlay" id="vuln-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-cve-id">CVE-2017-0144</h2>
+                <button class="modal-close" id="btn-close-modal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-meta-row">
+                    <span class="badge" id="modal-severity">Critical</span>
+                    <span class="modal-score" id="modal-score">CVSS: 9.8</span>
+                    <span class="modal-status" id="modal-status">Active</span>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>Component Details</h4>
+                    <p id="modal-component">-</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>Vulnerability Description</h4>
+                    <p id="modal-desc">-</p>
+                </div>
+                
+                <div class="modal-section cwe-box">
+                    <h4>Root Cause Weakness Analysis (Explainable Security)</h4>
+                    <h5 id="modal-cwe-id-name">CWE-119: Buffer Overflow</h5>
+                    <p id="modal-cwe-desc">-</p>
+                    <div class="cwe-edu-box" id="modal-cwe-edu">
+                        <strong>Educational Context:</strong> <span>-</span>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>Actionable Hardening & Mitigation Checklist</h4>
+                    <div class="mit-list" id="modal-mit-list">
+                        <!-- Dynamic Mitigations -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
