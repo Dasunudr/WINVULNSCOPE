@@ -10,7 +10,9 @@
         "smtp_port": 587,
         "sender_email": "",
         "sender_password": "",
-        "receiver_email": ""
+        "receiver_email": "",
+        "webhook_enabled": false,
+        "webhook_url": ""
     },
     "background_scan": {
         "enabled": false,

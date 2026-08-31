@@ -1,0 +1,11 @@
+Metric Parameter,Value,Unit / Status
+Total Execution Duration,6.191,Seconds
+System Enumeration Latency,2.17,Seconds
+Correlation Engine Latency,0.031,Seconds
+Report Generation Latency,0.032,Seconds
+Peak RAM Footprint,43.29,MB
+CPU Utilization Under Load,13.8%,CPU Load
+Discovered Software Packages,79,Installed Items
+Installed Hotfixes (KBs),4,Patches
+Active Services Cataloged,144,Services
+Security Posture Score,87.5/100,CIS / NIST Baseline

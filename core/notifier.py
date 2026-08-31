@@ -4,10 +4,14 @@ import os
 import sys
 import subprocess
 import smtplib
+import urllib.request
+import json
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
+
+CREATE_NO_WINDOW = 0x08000000 if sys.platform == 'win32' else 0
 
 def send_desktop_notification(title, message, severity="High"):
     """Sends a native Windows Toast notification branded with WinVulnScope and customized by severity."""
@@ -94,7 +98,8 @@ def send_desktop_notification(title, message, severity="High"):
         subprocess.run(
             ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps_script],
             capture_output=True,
-            check=True
+            check=True,
+            creationflags=CREATE_NO_WINDOW
         )
         return True
     except Exception as e:
@@ -165,3 +170,61 @@ def send_email_alert(smtp_settings, subject, html_body, attachment_path=None):
     except Exception as e:
         print(f"[-] Email delivery failed: {e}")
         return False
+
+def send_webhook_alert(webhook_url, title, summary_text, fields=None, color_hex="EF4444"):
+    """Sends a formatted JSON webhook alert to Discord, Slack, or Microsoft Teams."""
+    if not webhook_url:
+        return False
+        
+    import urllib.request
+    import json
+    
+    try:
+        # Convert hex color to int for Discord
+        color_int = int(color_hex.replace("#", ""), 16) if color_hex else 15681604
+        
+        # Check if Discord webhook
+        if "discord.com" in webhook_url or "discordapp.com" in webhook_url:
+            payload = {
+                "username": "WinVulnScope Security Sentinel",
+                "avatar_url": "https://raw.githubusercontent.com/microsoft/fluentui-system-icons/master/assets/Shield%20Alert/SVG/ic_fluent_shield_alert_24_filled.svg",
+                "embeds": [{
+                    "title": f"🛡️ {title}",
+                    "description": summary_text,
+                    "color": color_int,
+                    "fields": fields or [],
+                    "footer": {
+                        "text": "WinVulnScope Explainable Vulnerability Framework"
+                    }
+                }]
+            }
+        else:
+            # Generic Slack / Teams format
+            slack_fields = []
+            if fields:
+                for f in fields:
+                    slack_fields.append({"title": f.get("name", ""), "value": f.get("value", ""), "short": f.get("inline", True)})
+            payload = {
+                "text": f"*{title}*\n{summary_text}",
+                "attachments": [{
+                    "color": f"#{color_hex.replace('#', '')}",
+                    "fields": slack_fields
+                }]
+            }
+            
+        data = json.dumps(payload).encode('utf-8')
+        req = urllib.request.Request(
+            webhook_url,
+            data=data,
+            headers={
+                'Content-Type': 'application/json',
+                'User-Agent': 'WinVulnScope-Alert-Bot/1.0'
+            }
+        )
+        
+        with urllib.request.urlopen(req, timeout=10) as response:
+            return response.status in [200, 204]
+    except Exception as e:
+        print(f"[-] Webhook delivery failed: {e}")
+        return False
+

@@ -12,10 +12,15 @@ from core.correlator import correlate_system_profile
 from core.analyzer import analyze_vulnerabilities
 from core.mitigation import enrich_vulns_with_mitigations
 from core.reporter import generate_pdf_report
-from core.notifier import send_desktop_notification, send_email_alert
+import sys
 
-DEFAULT_CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "config.json")
-DEFAULT_HISTORY_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "alert_history.json")
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DEFAULT_CONFIG_PATH = os.path.join(BASE_DIR, "data", "config.json")
+DEFAULT_HISTORY_PATH = os.path.join(BASE_DIR, "data", "alert_history.json")
 
 DEFAULT_CONFIG = {
     "simulation_mode": False,
@@ -36,6 +41,12 @@ DEFAULT_CONFIG = {
         "interval_minutes": 2,
         "daily_report_enabled": False,
         "daily_report_time": "18:00"
+    },
+    "ai_advisor": {
+        "provider": "auto",
+        "api_key": "",
+        "model": "gemini-1.5-flash",
+        "custom_endpoint": ""
     }
 }
 

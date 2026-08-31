@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinVulnScope Security Assessment Report</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #6366f1;
+            --critical: #ef4444;
+            --high: #f97316;
+            --medium: #eab308;
+            --low: #3b82f6;
+            --mitigated: #10b981;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-area h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-area p {
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .timestamp {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        /* Dashboard Overview Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-card.critical .value { color: var(--critical); }
+        .stat-card.high .value { color: var(--high); }
+        .stat-card.medium .value { color: var(--medium); }
+        .stat-card.low .value { color: var(--low); }
+        .stat-card.mitigated .value { color: var(--mitigated); }
+
+        /* System Info Panel */
+        .sys-info-panel {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .sys-info-panel h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .sys-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .sys-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sys-item .lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .sys-item .val {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Filter Controls */
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Vulnerabilities List */
+        .vuln-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .vuln-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .vuln-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background-color: rgba(255, 255, 255, 0.02);
+            transition: background-color 0.2s;
+        }
+
+        .vuln-header:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .vuln-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .severity-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .severity-badge.critical { background-color: rgba(239, 68, 68, 0.15); color: var(--critical); border: 1px solid var(--critical); }
+        .severity-badge.high { background-color: rgba(249, 115, 22, 0.15); color: var(--high); border: 1px solid var(--high); }
+        .severity-badge.medium { background-color: rgba(234, 179, 8, 0.15); color: var(--medium); border: 1px solid var(--medium); }
+        .severity-badge.low { background-color: rgba(59, 130, 246, 0.15); color: var(--low); border: 1px solid var(--low); }
+        .severity-badge.mitigated { background-color: rgba(16, 185, 129, 0.15); color: var(--mitigated); border: 1px solid var(--mitigated); }
+
+        .vuln-meta h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .vuln-meta p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .vuln-score {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-right: 1.5rem;
+        }
+
+        .expand-icon {
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+            color: var(--text-muted);
+        }
+
+        .vuln-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .vuln-details {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .vuln-card.expanded .vuln-details {
+            display: block;
+        }
+
+        .detail-section {
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-section h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .detail-section p {
+            font-size: 0.95rem;
+        }
+
+        /* Root cause / CWE Explanation box */
+        .cwe-box {
+            background-color: rgba(99, 102, 241, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 0.5rem;
+        }
+
+        .cwe-box h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .cwe-box .notes {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Mitigation instructions */
+        .mit-card {
+            background-color: rgba(16, 185, 129, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .mit-card h5 {
+            font-weight: 700;
+            color: var(--mitigated);
+            margin-bottom: 0.25rem;
+        }
+
+        .mit-card .source {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .mit-card .ref-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .mit-card .ref-link:hover {
+            text-decoration: underline;
+        }
+
+        .badge-mitigated-text {
+            color: var(--mitigated);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title-area">
+            <h1>WinVulnScope Scan Report</h1>
+            <p>Explainable Vulnerability Assessment Dashboard</p>
+        </div>
+        <div class="timestamp">
+            <p>Scan Run: 2026-08-26 23:27:57</p>
+            <p>Vulnerability Engine v1.0</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Overview Stats -->
+        <div class="dashboard-grid">
+            <div class="stat-card critical">
+                <div class="value">0</div>
+                <div class="label">Critical Active</div>
+            </div>
+            <div class="stat-card high">
+                <div class="value">1</div>
+                <div class="label">High Active</div>
+            </div>
+            <div class="stat-card medium">
+                <div class="value">0</div>
+                <div class="label">Medium Active</div>
+            </div>
+            <div class="stat-card low">
+                <div class="value">0</div>
+                <div class="label">Low Active</div>
+            </div>
+            <div class="stat-card mitigated">
+                <div class="value">0</div>
+                <div class="label">Vulnerabilities Mitigated</div>
+            </div>
+        </div>
+
+        <!-- System Details -->
+        <div class="sys-info-panel">
+            <h2>Target Machine Profile</h2>
+            <div class="sys-info-grid">
+                <div class="sys-item">
+                    <span class="lbl">Operating System</span>
+                    <span class="val">Microsoft Windows</span>
+                </div>
+                <div class="sys-item">
+                    <span class="lbl">OS Version / Build</span>
+                    <span class="val">10.0.26200.0 (Build 26200)</span>
+                </div>
+                <div class="sys-item">
+                    <span class="lbl">Architecture</span>
+                    <span class="val">64-bit</span>
+                </div>
+                <div class="sys-item">
+                    <span class="lbl">Total Software Installed</span>
+                    <span class="val">79</span>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="filter-btn active" onclick="filterVulns('all')">All (1)</button>
+                <button class="filter-btn" onclick="filterVulns('active')">Active (1)</button>
+                <button class="filter-btn" onclick="filterVulns('mitigated')">Mitigated (0)</button>
+                <button class="filter-btn" onclick="filterVulns('Critical')">Critical (0)</button>
+                <button class="filter-btn" onclick="filterVulns('High')">High (1)</button>
+                <button class="filter-btn" onclick="filterVulns('Medium')">Medium (0)</button>
+                <button class="filter-btn" onclick="filterVulns('Low')">Low (0)</button>
+            </div>
+        </div>
+
+        <!-- Vulnerability Findings -->
+        <div class="vuln-list">
+            
+            <div class="vuln-card" data-severity="High" data-status="Active">
+                <div class="vuln-header" onclick="toggleDetails(this)">
+                    <div class="vuln-header-left">
+                        
+                        <span class="severity-badge high">High</span>
+                        
+                        <div class="vuln-meta">
+                            <h3>CVE-2021-34527</h3>
+                            <p>Component: <strong>Print Spooler Service</strong> (Installed version: Running)</p>
+                        </div>
+                    </div>
+                    <div class="vuln-score">8.8</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="vuln-details">
+                    <div class="detail-section">
+                        <h4>Description</h4>
+                        <p>Microsoft Windows Print Spooler service fails to restrict access to functionality that allows users to add printers and related drivers, leading to remote code execution. Commonly known as PrintNightmare.</p>
+                        
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Root Cause Weakness Mapping (Explainable Security)</h4>
+                        <div class="cwe-box">
+                            <h5>CWE-269: Improper Privilege Management</h5>
+                            <p>The software does not properly assign, modify, track, or restrict privileges for an actor, leading to unintended escalation.</p>
+                            
+                            <p class="notes"><strong>Educational Note:</strong> Privilege escalation allows local or remote users to acquire administrative rights they shouldn't have. Ensure compliance with the Principle of Least Privilege (PoLP) and perform regular security checks on permission states.</p>
+                            
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Mitigation & Hardening Guidelines</h4>
+                        
+                        <div class="mit-card">
+                            <h5>CVE-specific patch/fix</h5>
+                            <p>Stop and disable the Print Spooler service if printing is not required. Run PowerShell: 'Stop-Service -Name Spooler -Force; Set-Service -Name Spooler -StartupType Disabled'. Alternatively, restrict driver installation permissions via Group Policy (GPO) to Administrators.</p>
+                            <p class="source">Source: <strong>NIST SP 800-53 / Microsoft Advisory</strong></p>
+                            
+                            <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34527" target="_blank" class="ref-link">View Reference Advisory &rarr;</a>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        function toggleDetails(header) {
+            const card = header.parentElement;
+            card.classList.toggle('expanded');
+        }
+
+        function filterVulns(criteria) {
+            const cards = document.querySelectorAll('.vuln-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Set active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                const severity = card.getAttribute('data-severity');
+                const status = card.getAttribute('data-status');
+                
+                if (criteria === 'all') {
+                    card.style.display = 'block';
+                } else if (criteria === 'active') {
+                    card.style.display = (status === 'Active') ? 'block' : 'none';
+                } else if (criteria === 'mitigated') {
+                    card.style.display = (status === 'Mitigated') ? 'block' : 'none';
+                } else {
+                    // Match severity and ensure it is active
+                    card.style.display = (severity === criteria && status === 'Active') ? 'block' : 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

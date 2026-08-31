@@ -39,8 +39,8 @@ class WinVulnScopeGUI:
         self.vulnerabilities = []
         self.summary = {}
         
-        # Default settings
-        self.simulation_mode = tk.BooleanVar(value=True)
+        # Default settings (100% Real Live Scan by default)
+        self.simulation_mode = tk.BooleanVar(value=False)
         self.mock_file_path = tk.StringVar(value="tests/mock_system.json")
         self.export_dir = tk.StringVar(value=os.getcwd())
         self.nvd_api_key = tk.StringVar(value="")
@@ -49,8 +49,23 @@ class WinVulnScopeGUI:
         self.setup_styles()
         self.create_widgets()
         
-        # Initial scan on load (simulate)
+        # Initial scan on load
         self.run_assessment()
+
+    def open_web_dashboard(self):
+        """Starts background Flask server thread and opens browser to Web UI."""
+        import webbrowser
+        import threading
+        def _run_server():
+            try:
+                from ui.web.app import app, init_scheduler
+                app.config["DB_PATH"] = self.db_path
+                init_scheduler()
+                app.run(host="127.0.0.1", port=5000, debug=False)
+            except Exception:
+                pass
+        threading.Thread(target=_run_server, daemon=True).start()
+        webbrowser.open("http://127.0.0.1:5000/")
 
     def setup_window(self):
         self.root.title("WinVulnScope - Explainable Vulnerability Scanning Framework")
@@ -102,9 +117,15 @@ class WinVulnScopeGUI:
                                   font=("Helvetica", 9, "italic"), bg=COLOR_CARD, fg=COLOR_TEXT_MUTED)
         subtitle_label.pack(side="left", padx=10, pady=15)
         
+        # Web UI Launcher button
+        web_btn = tk.Button(header_frame, text="🌐 Open Web Dashboard", font=("Helvetica", 9, "bold"),
+                            bg="#4f46e5", fg="#ffffff", activebackground="#4338ca", activeforeground="#ffffff",
+                            relief="flat", padx=12, pady=4, cursor="hand2", command=self.open_web_dashboard)
+        web_btn.pack(side="right", padx=15, pady=12)
+
         self.status_label = tk.Label(header_frame, text="Idle", font=("Helvetica", 9),
-                                     bg=COLOR_CARD, fg=COLOR_GREEN)
-        self.status_label.pack(side="right", padx=20, pady=15)
+                                     bg=COLOR_CARD, fg="#10b981")
+        self.status_label.pack(side="right", padx=10, pady=15)
 
         # Tabbed interface container
         notebook = ttk.Notebook(self.root)
@@ -481,23 +502,35 @@ class WinVulnScopeGUI:
         self.text_details.insert(tk.END, f"  Severity: {vuln['cvss_severity']} (CVSS Score: {vuln['cvss_score']}){status_text}\n", "heading")
         self.text_details.insert(tk.END, f"Target Component: {vuln['component']} (Installed Version: {vuln['installed_version']})\n\n", "meta")
         
-        # 2. Description
-        self.text_details.insert(tk.END, "VULNERABILITY DESCRIPTION:\n", "heading")
-        self.text_details.insert(tk.END, f"{vuln['description']}\n\n")
-        
-        # 3. CWE Explanation
-        self.text_details.insert(tk.END, "ROOT CAUSE ANALYSIS (Explainable Security):\n", "cwe_section")
+        # 2. Plain English Explanation (Non-Technical)
+        if vuln.get("plain_english"):
+            self.text_details.insert(tk.END, "💡 WHAT DOES THIS MEAN IN PLAIN ENGLISH? (NON-TECHNICAL):\n", "heading")
+            self.text_details.insert(tk.END, f"{vuln['plain_english']}\n\n")
+            
+        if vuln.get("business_impact"):
+            self.text_details.insert(tk.END, "⚠️ REAL-WORLD RISK & IMPACT:\n", "heading")
+            self.text_details.insert(tk.END, f"{vuln['business_impact']}\n\n")
+
+        # 3. Non-Technical Step-by-Step Fix Guide
+        if vuln.get("non_tech_steps"):
+            self.text_details.insert(tk.END, "🛠️ STEP-BY-STEP FIX GUIDE:\n", "mit_section")
+            for step in vuln["non_tech_steps"]:
+                self.text_details.insert(tk.END, f"  • {step}\n")
+            self.text_details.insert(tk.END, "\n")
+
+        # 4. Technical CWE Root Cause Analysis
+        self.text_details.insert(tk.END, "🧠 ROOT CAUSE ANALYSIS (Explainable Security):\n", "cwe_section")
         
         cwe_box_txt = f"\n  Weakness Definition: {vuln.get('cwe_id')} - {vuln.get('cwe_name')}\n"
-        cwe_box_txt += f"  Summary: {vuln.get('cwe_description')}\n"
+        cwe_box_txt += f"  Technical Summary: {vuln.get('cwe_description')}\n"
         if vuln.get('cwe_educational_notes'):
             cwe_box_txt += f"\n  Educational Context:\n  {vuln['cwe_educational_notes']}\n"
         
         self.text_details.insert(tk.END, cwe_box_txt, "cwe_box")
         self.text_details.insert(tk.END, "\n\n", "spacing")
         
-        # 4. Mitigations
-        self.text_details.insert(tk.END, "ACTIONABLE HARDENING & MITIGATION:\n", "mit_section")
+        # 5. Technical Mitigations
+        self.text_details.insert(tk.END, "🛡️ SYSTEM HARDENING & REMEDIATION CHECKLIST:\n", "mit_section")
         
         mit_box_txt = "\n"
         for idx_m, mit in enumerate(vuln.get("mitigations", [])):
@@ -508,6 +541,13 @@ class WinVulnScopeGUI:
             mit_box_txt += "\n"
             
         self.text_details.insert(tk.END, mit_box_txt, "mit_box")
+        self.text_details.insert(tk.END, "\n\n", "spacing")
+
+        # 6. Verified External Learning Links
+        if vuln.get("more_links"):
+            self.text_details.insert(tk.END, "📚 OFFICIAL LEARNING & VERIFIED REFERENCE LINKS:\n", "cwe_section")
+            for link in vuln["more_links"]:
+                self.text_details.insert(tk.END, f"  • {link['title']}\n    URL: {link['url']}\n    Note: {link.get('description', '')}\n\n")
 
     def update_system_inventory_ui(self):
         # Software list

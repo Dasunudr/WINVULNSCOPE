@@ -23,8 +23,18 @@ data/*.sqlite
 ~$*
 *.docx
 
+# Build artifacts & Executables
+build/
+dist/
+Executable_Files/
+executable file/
+*.exe
+*.zip
+*.spec.bak
+
 # Generated reports
 reports/*.html
 reports/*.json
 reports/*.pdf
 !reports/.gitkeep
+

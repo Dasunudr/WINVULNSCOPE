@@ -1,11 +1,17 @@
-# core/database.py
-
 import sqlite3
 import os
 import sys
 
-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(project_root)
+if getattr(sys, 'frozen', False):
+    PROJECT_ROOT = sys._MEIPASS
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    BASE_DIR = PROJECT_ROOT
+
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 from data.seed_data import CWES, CVES, MITIGATIONS  # noqa: E402
 
 
@@ -61,36 +67,75 @@ def initialize_db(db_path):
         FOREIGN KEY (cwe_id) REFERENCES cwes (id)
     )
     """)
+
+    # 4. Create scan_history table for trend analysis & posture drift
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS scan_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        timestamp TEXT NOT NULL,
+        scan_mode TEXT NOT NULL,
+        total_vulns INTEGER NOT NULL,
+        active_vulns INTEGER NOT NULL,
+        mitigated_vulns INTEGER NOT NULL,
+        critical_count INTEGER NOT NULL,
+        high_count INTEGER NOT NULL,
+        medium_count INTEGER NOT NULL,
+        low_count INTEGER NOT NULL,
+        posture_score REAL,
+        raw_json TEXT
+    )
+    """)
     
     conn.commit()
     
-    # Seed CWES
-    cursor.execute("SELECT COUNT(*) FROM cwes")
-    if cursor.fetchone()[0] == 0:
-        for cwe in CWES:
-            cursor.execute(
-                "INSERT INTO cwes (id, name, description, educational_notes) VALUES (?, ?, ?, ?)",
-                (cwe["id"], cwe["name"], cwe["description"], cwe["educational_notes"])
-            )
-            
-    # Seed CVES
-    cursor.execute("SELECT COUNT(*) FROM cves")
-    if cursor.fetchone()[0] == 0:
-        for cve in CVES:
-            cursor.execute(
-                "INSERT INTO cves (id, description, cvss_score, cvss_severity, cwe_id, affected_product, affected_version) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                (cve["id"], cve["description"], cve["cvss_score"], cve["cvss_severity"], cve["cwe_id"], cve["affected_product"], cve["affected_version"])
-            )
-            
-    # Seed MITIGATIONS
-    cursor.execute("SELECT COUNT(*) FROM mitigations")
-    if cursor.fetchone()[0] == 0:
-        for mit in MITIGATIONS:
+    # Seed / Upsert CWES
+    for cwe in CWES:
+        cursor.execute(
+            """
+            INSERT INTO cwes (id, name, description, educational_notes)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                name=excluded.name,
+                description=excluded.description,
+                educational_notes=excluded.educational_notes
+            """,
+            (cwe["id"], cwe["name"], cwe["description"], cwe["educational_notes"])
+        )
+        
+    # Seed / Upsert CVES
+    for cve in CVES:
+        cursor.execute(
+            """
+            INSERT INTO cves (id, description, cvss_score, cvss_severity, cwe_id, affected_product, affected_version)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                description=excluded.description,
+                cvss_score=excluded.cvss_score,
+                cvss_severity=excluded.cvss_severity,
+                cwe_id=excluded.cwe_id,
+                affected_product=excluded.affected_product,
+                affected_version=excluded.affected_version
+            """,
+            (cve["id"], cve["description"], cve["cvss_score"], cve["cvss_severity"], cve["cwe_id"], cve["affected_product"], cve["affected_version"])
+        )
+        
+    # Seed / Sync MITIGATIONS
+    for mit in MITIGATIONS:
+        cursor.execute(
+            """
+            SELECT id FROM mitigations 
+            WHERE (cve_id = ? OR (cve_id IS NULL AND ? IS NULL))
+              AND (cwe_id = ? OR (cwe_id IS NULL AND ? IS NULL))
+              AND guidance = ?
+            """,
+            (mit.get("cve_id"), mit.get("cve_id"), mit.get("cwe_id"), mit.get("cwe_id"), mit["guidance"])
+        )
+        if not cursor.fetchone():
             cursor.execute(
                 "INSERT INTO mitigations (cve_id, cwe_id, source, guidance, reference_url) VALUES (?, ?, ?, ?, ?)",
-                (mit["cve_id"], mit["cwe_id"], mit["source"], mit["guidance"], mit["reference_url"])
+                (mit.get("cve_id"), mit.get("cwe_id"), mit["source"], mit["guidance"], mit.get("reference_url"))
             )
-            
+        
     conn.commit()
     conn.close()
 

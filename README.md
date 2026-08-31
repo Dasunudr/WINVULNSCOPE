@@ -112,6 +112,9 @@ Run in command-line mode to print findings directly to the console:
 .venv\Scripts\python main.py --cli
 ```
 
+![Figure 4.1: Coloured CLI scan output, including CWE root-cause detail](reports/screenshots/figure_4_1_cli_scan.png)
+
+
 ### 4. Simulation Mode (Highly Recommended for Testing)
 To view the correlation engine, CWE descriptions, and mitigation reports in action, run a simulation scanning a pre-loaded vulnerable environment:
 ```powershell

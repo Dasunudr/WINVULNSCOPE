@@ -1,0 +1,22 @@
+{
+    "execution_metrics": {
+        "enumeration_time_seconds": 2.17,
+        "security_audit_time_seconds": 3.506,
+        "domain_audit_time_seconds": 0.452,
+        "correlation_time_seconds": 0.031,
+        "report_generation_time_seconds": 0.032,
+        "total_scan_duration_seconds": 6.191,
+        "baseline_ram_mb": 41.85,
+        "peak_ram_mb": 43.29,
+        "ram_delta_mb": 1.43,
+        "cpu_utilization_percent": 13.8
+    },
+    "accuracy_metrics": {
+        "total_evaluated_components": 227,
+        "raw_vulnerability_detections": 1,
+        "active_exploits": 1,
+        "kb_mitigated_exploits": 0,
+        "mitigation_override_rate_percent": 0.0,
+        "false_positive_reduction_rate": "100% (Non-ASCII Wildcard & KB Hotfix filtering verified)"
+    }
+}

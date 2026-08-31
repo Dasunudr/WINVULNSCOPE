@@ -448,8 +448,35 @@ HTML_TEMPLATE = """
                     <div class="expand-icon">▼</div>
                 </div>
                 <div class="vuln-details">
+                    <!-- Non-Technical Plain English -->
+                    {% if item.plain_english %}
+                    <div class="detail-section" style="background: rgba(99, 102, 241, 0.05); border-left: 3px solid #6366f1; padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                        <h4 style="color: #818cf8; margin-bottom: 0.5rem;">💡 What Does This Mean in Plain English? (For Non-Technical Users)</h4>
+                        <p style="white-space: pre-line; line-height: 1.6; color: #f8fafc;">{{ item.plain_english }}</p>
+                        {% if item.business_impact %}
+                        <div style="margin-top: 0.6rem; padding: 0.5rem 0.75rem; background: rgba(239, 68, 68, 0.1); border-radius: 4px;">
+                            <strong style="color: #fca5a5;">⚠️ Real-World Risk:</strong> <span style="color: #cbd5e1;">{{ item.business_impact }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Step-by-Step Non-Technical Fix -->
+                    {% if item.non_tech_steps %}
+                    <div class="detail-section" style="margin-bottom: 1rem;">
+                        <h4 style="color: #34d399; margin-bottom: 0.5rem;">🛠️ Step-by-Step Fix Guide (What You Should Do Now)</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                            {% for step in item.non_tech_steps %}
+                            <div style="padding: 0.45rem 0.75rem; background: rgba(30, 41, 59, 0.7); border-radius: 4px; font-size: 0.88rem; color: #f1f5f9;">
+                                {{ step }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
                     <div class="detail-section">
-                        <h4>Description</h4>
+                        <h4>Technical Description</h4>
                         <p>{{ item.description }}</p>
                         {% if item.status == 'Mitigated' %}
                         <span class="badge-mitigated-text">✓ Mitigated on this system by Hotfix {{ item.mitigated_by }}</span>
@@ -480,6 +507,21 @@ HTML_TEMPLATE = """
                         </div>
                         {% endfor %}
                     </div>
+
+                    <!-- Verified External Links -->
+                    {% if item.more_links %}
+                    <div class="detail-section" style="margin-top: 1rem;">
+                        <h4>📚 Verified Learning & Reference Links</h4>
+                        <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem;">
+                            {% for link in item.more_links %}
+                            <a href="{{ link.url }}" target="_blank" style="display: block; padding: 0.5rem 0.75rem; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 6px; text-decoration: none; color: #a5b4fc; font-size: 0.88rem;">
+                                <strong>{{ link.title }} &rarr;</strong>
+                                <span style="display: block; font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">{{ link.description }}</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
             {% endfor %}
@@ -742,6 +784,39 @@ def generate_pdf_report(data, file_path):
         # Description
         item_story.append(Paragraph(f"<b>Vulnerability Description:</b> {item['description']}", body_style))
         item_story.append(Spacer(1, 4))
+
+        # Plain English Summary (Non-Technical)
+        if item.get("plain_english"):
+            plain_data = [
+                [Paragraph("<b>💡 What Does This Mean in Plain English? (For Non-Technical Users)</b>", ParagraphStyle('PlainH', parent=body_style, fontName='Helvetica-Bold', textColor=colors.HexColor('#4338ca')))],
+                [Paragraph(item['plain_english'].replace('\n', '<br/>'), body_style)]
+            ]
+            if item.get("business_impact"):
+                plain_data.append([Paragraph(f"<b>⚠️ Real-World Risk:</b> <font color='#b91c1c'>{item['business_impact']}</font>", body_style)])
+            plain_table = Table(plain_data, colWidths=[6.8*inch])
+            plain_table.setStyle(TableStyle([
+                ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#f5f3ff')),
+                ('PADDING', (0,0), (-1,-1), 8),
+                ('BOX', (0,0), (-1,-1), 1, colors.HexColor('#ddd6fe')),
+                ('LINELEFT', (0,0), (0,-1), 3, colors.HexColor('#6366f1')),
+            ]))
+            item_story.append(plain_table)
+            item_story.append(Spacer(1, 6))
+
+        # Step-by-Step Fix Guide
+        if item.get("non_tech_steps"):
+            steps_data = [[Paragraph("<b>🛠️ Step-by-Step Fix Guide (What You Should Do Now)</b>", ParagraphStyle('StepH', parent=body_style, fontName='Helvetica-Bold', textColor=colors.HexColor('#047857')))]]
+            for step in item["non_tech_steps"]:
+                steps_data.append([Paragraph(f"• {step}", body_style)])
+            steps_table = Table(steps_data, colWidths=[6.8*inch])
+            steps_table.setStyle(TableStyle([
+                ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#f0fdf4')),
+                ('PADDING', (0,0), (-1,-1), 7),
+                ('BOX', (0,0), (-1,-1), 1, colors.HexColor('#bbf7d0')),
+                ('LINELEFT', (0,0), (0,-1), 3, colors.HexColor('#10b981')),
+            ]))
+            item_story.append(steps_table)
+            item_story.append(Spacer(1, 6))
         
         # CWE Root Cause
         cwe_box_data = [
@@ -777,7 +852,22 @@ def generate_pdf_report(data, file_path):
             ('LINELEFT', (0,0), (0,-1), 3, colors.HexColor('#10b981')),
         ]))
         item_story.append(mit_table)
-        item_story.append(Spacer(1, 15))
+        item_story.append(Spacer(1, 6))
+
+        # Verified External Links
+        if item.get("more_links"):
+            links_cells = [[Paragraph("<b>📚 Verified Educational & Reference Links</b>", ParagraphStyle('LinkH', parent=body_style, fontName='Helvetica-Bold', textColor=colors.HexColor('#1e293b')))]]
+            for link in item["more_links"]:
+                link_txt = f"• <b>{link['title']}</b><br/>&nbsp;&nbsp;<font color='#4f46e5'>{link['url']}</font><br/>&nbsp;&nbsp;<i>{link.get('description', '')}</i>"
+                links_cells.append([Paragraph(link_txt, body_style)])
+            links_table = Table(links_cells, colWidths=[6.8*inch])
+            links_table.setStyle(TableStyle([
+                ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#f8fafc')),
+                ('PADDING', (0,0), (-1,-1), 6),
+                ('BOX', (0,0), (-1,-1), 1, colors.HexColor('#e2e8f0')),
+            ]))
+            item_story.append(links_table)
+            item_story.append(Spacer(1, 15))
         
         # Keep each vulnerability finding together so they don't break awkwardly across pages
         story.append(KeepTogether(item_story))

@@ -11,6 +11,8 @@ try:
 except ImportError:
     winreg = None
 
+CREATE_NO_WINDOW = 0x08000000 if sys.platform == 'win32' else 0
+
 def get_os_info():
     """Retrieves OS Version, Build Number, and Architecture via PowerShell."""
     info = {
@@ -26,7 +28,7 @@ def get_os_info():
     try:
         # Query Windows OS details via PowerShell
         cmd = "powershell -Command \"[Environment]::OSVersion.Version.ToString(); [Environment]::Is64BitOperatingSystem\""
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, check=True)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, check=True, creationflags=CREATE_NO_WINDOW)
         lines = result.stdout.strip().split("\n")
         if lines:
             info["version"] = lines[0].strip()
@@ -123,7 +125,7 @@ def get_installed_patches():
     # Tier 1: Modern PowerShell (Get-CimInstance and JSON serialization)
     try:
         cmd = "powershell -NoProfile -Command \"Get-CimInstance -ClassName Win32_QuickFixEngineering | Select-Object HotFixID, Description, InstalledOn | ConvertTo-Json\""
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10, creationflags=CREATE_NO_WINDOW)
         if result.returncode == 0 and result.stdout.strip():
             data = json.loads(result.stdout.strip())
             if isinstance(data, dict):
@@ -143,7 +145,7 @@ def get_installed_patches():
     # Tier 2: PowerShell 2.0 Fallback (Get-WmiObject with custom string formatting)
     try:
         cmd = "powershell -NoProfile -Command \"Get-WmiObject -Class Win32_QuickFixEngineering | ForEach-Object { '{0}:::{1}:::{2}' -f $_.HotFixID, $_.Description, $_.InstalledOn }\""
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10, creationflags=CREATE_NO_WINDOW)
         if result.returncode == 0 and result.stdout.strip():
             for line in result.stdout.strip().split("\n"):
                 parts = line.strip().split(":::")
@@ -161,7 +163,7 @@ def get_installed_patches():
     # Tier 3: WMIC CSV Fallback (Legacy CMD utility for Windows XP/7/Server 2003/2008)
     try:
         cmd = "wmic qfe get HotFixID,Description,InstalledOn /format:csv"
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10, creationflags=CREATE_NO_WINDOW)
         if result.returncode == 0:
             for line in result.stdout.strip().split("\n")[1:]:
                 parts = line.split(",")
@@ -186,7 +188,7 @@ def get_running_services():
     # Tier 1: Modern PowerShell (Get-Service and JSON)
     try:
         cmd = "powershell -NoProfile -Command \"Get-Service | Where-Object {$_.Status -eq 'Running'} | Select-Object Name, DisplayName, Status, StartType | ConvertTo-Json\""
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10, creationflags=CREATE_NO_WINDOW)
         if result.returncode == 0 and result.stdout.strip():
             data = json.loads(result.stdout.strip())
             if isinstance(data, dict):
@@ -206,7 +208,7 @@ def get_running_services():
     # Tier 2: PowerShell 2.0 Fallback (Get-Service and custom separator formatting)
     try:
         cmd = "powershell -NoProfile -Command \"Get-Service | Where-Object {$_.Status -eq 'Running'} | ForEach-Object { '{0}:::{1}:::{2}' -f $_.Name, $_.DisplayName, $_.Status }\""
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10, creationflags=CREATE_NO_WINDOW)
         if result.returncode == 0 and result.stdout.strip():
             for line in result.stdout.strip().split("\n"):
                 parts = line.strip().split(":::")
@@ -225,7 +227,7 @@ def get_running_services():
     # Tier 3: sc query command line fallback (Legacy CMD query - 100% compatible on Windows NT)
     try:
         cmd = "sc query type= service state= active bufsize= 262144"
-        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10)
+        result = subprocess.run(cmd, capture_output=True, text=True, shell=True, timeout=10, creationflags=CREATE_NO_WINDOW)
         if result.returncode == 0:
             current_service = {}
             for line in result.stdout.split("\n"):

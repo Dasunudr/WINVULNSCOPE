@@ -1,0 +1,591 @@
+{
+    "os": {
+        "os_name": "Microsoft Windows",
+        "version": "10.0.26200.0",
+        "build": "26200",
+        "architecture": "64-bit"
+    },
+    "software": [
+        {
+            "name": "3uTools",
+            "version": "9.08.006",
+            "publisher": "Shenzhen Aidapu Network Technology Co.,Ltd."
+        },
+        {
+            "name": "7-Zip 26.02 (x64)",
+            "version": "26.02",
+            "publisher": "Igor Pavlov"
+        },
+        {
+            "name": "Antigravity 2.8.1",
+            "version": "2.8.1",
+            "publisher": "Google"
+        },
+        {
+            "name": "Antigravity IDE (User)",
+            "version": "2.5.5",
+            "publisher": "Google"
+        },
+        {
+            "name": "Apple Mobile Device Support",
+            "version": "19.4.0.10",
+            "publisher": "Apple Inc."
+        },
+        {
+            "name": "Armoury Crate Service",
+            "version": "6.5.7.0",
+            "publisher": "ASUSTeK COMPUTER INC."
+        },
+        {
+            "name": "ASUS Ambient HAL",
+            "version": "7.20.0.0",
+            "publisher": "ASUSTeK COMPUTER INC."
+        },
+        {
+            "name": "ASUS Aura SDK",
+            "version": "3.07.05",
+            "publisher": "ASUSTeK COMPUTER INC."
+        },
+        {
+            "name": "ASUS Device Check",
+            "version": "3.6.0",
+            "publisher": "ASUS"
+        },
+        {
+            "name": "ASUS Framework Service",
+            "version": "4.2.4.13",
+            "publisher": "ASUSTeK Computer Inc."
+        },
+        {
+            "name": "ASUS Hotplug Controller",
+            "version": "2.0.0",
+            "publisher": "ASUS"
+        },
+        {
+            "name": "ASUS Smart Display Control",
+            "version": "2.10.0",
+            "publisher": "ASUSTek COMPUTER INC."
+        },
+        {
+            "name": "ASUS Update Helper",
+            "version": "1.3.107.159",
+            "publisher": "ASUSTeK Computer Inc."
+        },
+        {
+            "name": "AURA lighting effect add-on",
+            "version": "0.0.55",
+            "publisher": "ASUSTek COMPUTER INC."
+        },
+        {
+            "name": "AURA lighting effect add-on x64",
+            "version": "0.0.55",
+            "publisher": "ASUSTek COMPUTER INC."
+        },
+        {
+            "name": "AURA Service",
+            "version": "3.10.10",
+            "publisher": "ASUSTeK COMPUTER INC."
+        },
+        {
+            "name": "Brave",
+            "version": "151.1.93.138",
+            "publisher": "Brave Software Inc"
+        },
+        {
+            "name": "Canva",
+            "version": "1.119.0",
+            "publisher": "Canva Pty Ltd"
+        },
+        {
+            "name": "Copilot",
+            "version": "152.0.4191.42",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Free Download Manager",
+            "version": "6.34.4.6974",
+            "publisher": "Softdeluxe"
+        },
+        {
+            "name": "GameSDK Service",
+            "version": "1.0.5.0",
+            "publisher": "ASUSTek COMPUTER INC."
+        },
+        {
+            "name": "Git",
+            "version": "2.55.0.5",
+            "publisher": "The Git Development Community"
+        },
+        {
+            "name": "GitHub Desktop",
+            "version": "3.6.4",
+            "publisher": "GitHub, Inc."
+        },
+        {
+            "name": "Google Chrome",
+            "version": "151.0.7922.174",
+            "publisher": "Google LLC"
+        },
+        {
+            "name": "Microsoft .NET Host - 8.0.21 (x64)",
+            "version": "64.84.40925",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft .NET Host FX Resolver - 8.0.21 (x64)",
+            "version": "64.84.40925",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft .NET Runtime - 8.0.21 (x64)",
+            "version": "64.84.40925",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft .NET Runtime - 8.0.21 (x64)",
+            "version": "8.0.21.35325",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft 365 - en-us",
+            "version": "16.0.20326.20100",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Edge",
+            "version": "151.0.4129.107",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Edge WebView2 Runtime",
+            "version": "151.0.4129.107",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft OneDrive",
+            "version": "26.145.0728.0011",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Teams Meeting Add-in for Microsoft Office",
+            "version": "1.26.20101",
+            "publisher": "Microsoft"
+        },
+        {
+            "name": "Microsoft Visual C++ 2012 Redistributable (x64) - 11.0.61030",
+            "version": "11.0.61030.0",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ 2012 x64 Additional Runtime - 11.0.61030",
+            "version": "11.0.61030",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ 2012 x64 Minimum Runtime - 11.0.61030",
+            "version": "11.0.61030",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ 2022 X64 Additional Runtime - 14.50.35719",
+            "version": "14.50.35719",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.50.35719",
+            "version": "14.50.35719",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ 2022 X86 Additional Runtime - 14.50.35719",
+            "version": "14.50.35719",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ 2022 X86 Minimum Runtime - 14.50.35719",
+            "version": "14.50.35719",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ v14 Redistributable (x64) - 14.50.35719",
+            "version": "14.50.35719.0",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual C++ v14 Redistributable (x86) - 14.50.35719",
+            "version": "14.50.35719.0",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Microsoft Visual Studio Code (User)",
+            "version": "1.135.0",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Node.js",
+            "version": "24.19.0",
+            "publisher": "Node.js Foundation"
+        },
+        {
+            "name": "NVIDIA AIUser Container",
+            "version": "1.48",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA App 11.0.8.299",
+            "version": "11.0.8.299",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA App driver settings",
+            "version": "1.0",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Backend",
+            "version": "11.0.8.299",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Container",
+            "version": "1.48",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA FrameView SDK 1.8.12612.38276700",
+            "version": "1.8.12612.38276700",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Graphics Driver 610.88",
+            "version": "610.88",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA HD Audio Driver 1.4.5.7",
+            "version": "1.4.5.7",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Install Application",
+            "version": "2.1002.463.0",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA LocalSystem Container",
+            "version": "1.48",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA MessageBus 3 for NvApp",
+            "version": "3.21",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA NvDLISR",
+            "version": "1.0",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA PhysX System Software 9.23.1019",
+            "version": "9.23.1019",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Platform Controllers and Framework",
+            "version": "610.51",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Session Container",
+            "version": "1.48",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA ShadowPlay 11.0.8.0",
+            "version": "11.0.8.0",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Telemetry Client",
+            "version": "19.6.6.0",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA User Container",
+            "version": "1.48",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Virtual Audio 4.65.0.12",
+            "version": "4.65.0.12",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "NVIDIA Watchdog Plugin for NvContainer",
+            "version": "1.48",
+            "publisher": "NVIDIA Corporation"
+        },
+        {
+            "name": "Office 16 Click-to-Run Extensibility Component",
+            "version": "16.0.20326.20072",
+            "publisher": "Microsoft Corporation"
+        },
+        {
+            "name": "Python 3.11.9 (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Add to Path (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Core Interpreter (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Development Libraries (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Documentation (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Executables (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 pip Bootstrap (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Standard Library (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Tcl/Tk Support (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Test Suite (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "Python 3.11.9 Utility Scripts (64-bit)",
+            "version": "3.11.9150.0",
+            "publisher": "Python Software Foundation"
+        },
+        {
+            "name": "RAV Network Protection",
+            "version": "7.8.0",
+            "publisher": "Reason Cybersecurity Inc."
+        },
+        {
+            "name": "ROG Live Service",
+            "version": "3.5.6.0",
+            "publisher": "ASUSTek COMPUTER INC."
+        },
+        {
+            "name": "WinRAR 7.23 (64-bit)",
+            "version": "7.23.0",
+            "publisher": "win.rar GmbH"
+        }
+    ],
+    "vulnerabilities": [
+        {
+            "cve_id": "CVE-2021-34527",
+            "description": "Microsoft Windows Print Spooler service fails to restrict access to functionality that allows users to add printers and related drivers, leading to remote code execution. Commonly known as PrintNightmare.",
+            "cvss_score": 8.8,
+            "cvss_severity": "High",
+            "cwe_id": "CWE-269",
+            "component": "Print Spooler Service",
+            "installed_version": "Running",
+            "status": "Active",
+            "mitigated_by": null,
+            "cwe_name": "Improper Privilege Management",
+            "cwe_description": "The software does not properly assign, modify, track, or restrict privileges for an actor, leading to unintended escalation.",
+            "cwe_educational_notes": "Privilege escalation allows local or remote users to acquire administrative rights they shouldn't have. Ensure compliance with the Principle of Least Privilege (PoLP) and perform regular security checks on permission states.",
+            "mitigations": [
+                {
+                    "source": "NIST SP 800-53 / Microsoft Advisory",
+                    "guidance": "Stop and disable the Print Spooler service if printing is not required. Run PowerShell: 'Stop-Service -Name Spooler -Force; Set-Service -Name Spooler -StartupType Disabled'. Alternatively, restrict driver installation permissions via Group Policy (GPO) to Administrators.",
+                    "reference_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34527",
+                    "type": "CVE-specific patch/fix"
+                }
+            ]
+        }
+    ],
+    "summary": {
+        "counts": {
+            "Critical": 0,
+            "High": 1,
+            "Medium": 0,
+            "Low": 0,
+            "Total": 1,
+            "Active": 1,
+            "Mitigated": 0
+        },
+        "cwe_distribution": {
+            "CWE-269: Improper Privilege Management": 1
+        }
+    },
+    "security_audit": {
+        "posture_score": 87.5,
+        "summary": {
+            "total_checks": 8,
+            "passed": 7,
+            "failed": 1,
+            "warnings": 0
+        },
+        "checks": [
+            {
+                "id": "SEC-FW-01",
+                "category": "Network & Protocols",
+                "rule_name": "Windows Defender Firewall State",
+                "benchmark_source": "CIS Benchmark 9.1-9.3 / NIST SC-7",
+                "severity": "Critical",
+                "status": "PASS",
+                "current_value": "Domain, Private, and Public Profiles Active",
+                "recommended_value": "All Profiles (Domain, Private, Public) Enabled",
+                "remediation_cmd": "Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True",
+                "description": "Validates that host-based packet filtering is actively enforcing ingress/egress rules across all network profiles."
+            },
+            {
+                "id": "SEC-AV-01",
+                "category": "Host Defense",
+                "rule_name": "Antivirus Real-Time Protection & Definition Freshness",
+                "benchmark_source": "CIS Benchmark 18.9 / NIST SI-3",
+                "severity": "Critical",
+                "status": "PASS",
+                "current_value": "Real-Time Protection Active (Signature Age: 0 days)",
+                "recommended_value": "Real-time Protection Enabled & Definitions < 7 Days Old",
+                "remediation_cmd": "Set-MpPreference -DisableRealtimeMonitoring $false; Update-MpSignature",
+                "description": "Verifies that endpoint antivirus protection is actively monitoring disk I/O and process execution."
+            },
+            {
+                "id": "SEC-UAC-01",
+                "category": "System Integrity",
+                "rule_name": "User Account Control (UAC) Elevation Policy",
+                "benchmark_source": "CIS Microsoft Windows Benchmark v3.0 / NIST AC-6",
+                "severity": "High",
+                "status": "PASS",
+                "current_value": "Enabled (EnableLUA=1, PromptBehavior=5)",
+                "recommended_value": "UAC Enabled (ConsentPromptBehaviorAdmin = 2 or 5)",
+                "remediation_cmd": "Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name 'EnableLUA' -Value 1",
+                "description": "Ensures administrative privileges require explicit consent or credential validation on the secure desktop."
+            },
+            {
+                "id": "SEC-SMB-01",
+                "category": "Network & Protocols",
+                "rule_name": "Insecure SMBv1 Protocol Deprecation",
+                "benchmark_source": "CIS Benchmark 18.4 / Microsoft Advisory MS17-010",
+                "severity": "Critical",
+                "status": "PASS",
+                "current_value": "SMBv1 Disabled by OS Default",
+                "recommended_value": "SMBv1 Protocol Completely Disabled",
+                "remediation_cmd": "Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart",
+                "description": "Checks if the legacy, unencrypted SMBv1 network dialect is disabled to prevent lateral worm propagation."
+            },
+            {
+                "id": "SEC-RDP-01",
+                "category": "Identity & Access",
+                "rule_name": "Remote Desktop Network Level Authentication (NLA)",
+                "benchmark_source": "CIS Benchmark 18.9.58 / NIST AC-17",
+                "severity": "High",
+                "status": "PASS",
+                "current_value": "Network Level Authentication (NLA) Enforced",
+                "recommended_value": "NLA Enforced (UserAuthentication = 1)",
+                "remediation_cmd": "Set-ItemProperty -Path 'HKLM:\\System\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name 'UserAuthentication' -Value 1",
+                "description": "Requires pre-authentication prior to establishing an RDP session, protecting against BlueKeep and unauthorized screen access."
+            },
+            {
+                "id": "SEC-PWD-01",
+                "category": "Identity & Access",
+                "rule_name": "Account Lockout & Password Expiry Policy",
+                "benchmark_source": "CIS Benchmark 1.1 / NIST IA-5",
+                "severity": "Medium",
+                "status": "PASS",
+                "current_value": "Lockout Threshold: 10 attempts, Min Length: 0",
+                "recommended_value": "Lockout Threshold <= 5 attempts, Min Password Length >= 12",
+                "remediation_cmd": "net accounts /lockoutthreshold:5 /minpwlen:12",
+                "description": "Prevents automated brute-force attacks against local and domain user credentials."
+            },
+            {
+                "id": "SEC-PS-01",
+                "category": "System Integrity",
+                "rule_name": "PowerShell Script Execution Policy",
+                "benchmark_source": "CIS Benchmark 18.9 / NIST CM-7",
+                "severity": "Medium",
+                "status": "PASS",
+                "current_value": "Configured (Restricted)",
+                "recommended_value": "Restricted or RemoteSigned",
+                "remediation_cmd": "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine",
+                "description": "Verifies that arbitrary unsigned scripts cannot execute without explicit confirmation."
+            },
+            {
+                "id": "SEC-SRV-01",
+                "category": "Privilege Escalation",
+                "rule_name": "Unquoted Windows Service Binary Paths (CWE-428)",
+                "benchmark_source": "MITRE ATT&CK T1574.009 / CWE-428",
+                "severity": "High",
+                "status": "FAIL",
+                "current_value": "Found 2 unquoted service(s): rsClientSvc (C:\\Program Files\\ReasonLabs\\EPP\\rsClientSvc.exe), rsSyncSvc (C:\\Program Files\\ReasonLabs\\Common\\rsSyncSvc.exe)",
+                "recommended_value": "All Service Binary Paths containing spaces must be enclosed in quotes",
+                "remediation_cmd": "Get-CimInstance Win32_Service | Where-Object { $_.PathName -and $_.PathName -notmatch '^\"' -and $_.PathName -match ' ' -and $_.PathName -notmatch '(?i)^C:\\\\Windows' } | ForEach-Object { Write-Host 'Vulnerable: ' $_.Name }",
+                "description": "Checks if any third-party Windows services have executable paths with spaces that lack quotation marks, which allows unprivileged local users to intercept execution by dropping executable binaries in parent directories.",
+                "vulnerable_services": [
+                    "rsClientSvc (C:\\Program Files\\ReasonLabs\\EPP\\rsClientSvc.exe)",
+                    "rsSyncSvc (C:\\Program Files\\ReasonLabs\\Common\\rsSyncSvc.exe)"
+                ]
+            }
+        ]
+    },
+    "domain_audit": {
+        "status": "Standalone",
+        "message": "Host is in Workgroup mode (Not joined to an Active Directory Domain).",
+        "membership": {
+            "is_domain_joined": false,
+            "domain_name": "WORKGROUP",
+            "computer_name": "DASUNS_ONE",
+            "domain_role": "Standalone Workstation",
+            "domain_controller": "None"
+        },
+        "domain_policies": [
+            {
+                "policy": "Domain Group Policy Objects (GPO)",
+                "status": "NOT_APPLICABLE",
+                "details": "Local security policies apply instead of centralized domain GPOs."
+            },
+            {
+                "policy": "Kerberos Pre-Authentication",
+                "status": "PASS",
+                "details": "Local NTLMv2 authentication active."
+            },
+            {
+                "policy": "LAPS (Local Administrator Password Solution)",
+                "status": "WARNING",
+                "details": "Standalone host - ensure strong unique local Administrator passwords."
+            }
+        ],
+        "hosts_discovered": [
+            {
+                "hostname": "DASUNS_ONE",
+                "ip": "127.0.0.1",
+                "os": "Microsoft Windows",
+                "status": "Online (Local Host)",
+                "vulnerability_count": "Active"
+            }
+        ]
+    }
+}

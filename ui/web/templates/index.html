@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WinVulnScope - Explainable Vulnerability Scanner</title>
+    <title>WinVulnScope - Explainable Vulnerability Scanner & Security Posture</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/styles.css">
 </head>
@@ -12,8 +12,41 @@
     <div class="app-layout">
         <!-- Sidebar Navigation -->
         <aside class="sidebar">
-            <div class="logo-area" style="background-color: white; border-radius: 8px; padding: 0.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-                <img src="/static/img/logo.png" alt="WinVulnScope Logo" style="max-width: 100%; height: 36px; object-fit: contain;">
+            <!-- Advanced Animated Cyber Defense Brand Card -->
+            <div class="brand-header-card" id="brand-header-card" title="WinVulnScope Cyber Defense Platform">
+                <div class="brand-glow-backdrop"></div>
+                <div class="brand-scanline"></div>
+                
+                <div class="brand-icon-wrapper">
+                    <!-- Rotating Cyber HUD Ring -->
+                    <div class="cyber-orbit-ring"></div>
+                    <div class="cyber-radar-sweep"></div>
+                    
+                    <svg class="brand-shield-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 6V12C3 17.52 6.84 22.74 12 24C17.16 22.74 21 17.52 21 12V6L12 2Z" fill="url(#shieldGrad)" stroke="#818cf8" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7.5 12L10.5 15L16.5 9" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="shieldGrad" x1="3" y1="2" x2="21" y2="24" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#4f46e5" stop-opacity="0.9"/>
+                                <stop offset="1" stop-color="#06b6d4" stop-opacity="0.95"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                
+                <div class="brand-text-block">
+                    <div class="brand-title-row">
+                        <span class="brand-title">WinVuln<span class="brand-accent animated-shimmer">Scope</span></span>
+                        <span class="brand-version-pill">v2.5 PRO</span>
+                    </div>
+                    <div class="brand-status-row">
+                        <div class="status-radar-beacon">
+                            <span class="beacon-ring"></span>
+                            <span class="beacon-core"></span>
+                        </div>
+                        <span class="brand-subtitle">Defense Sentinel</span>
+                    </div>
+                </div>
             </div>
             
             <nav class="nav-menu">
@@ -23,17 +56,35 @@
                 <a href="#" class="nav-item trigger-scan-view" data-target="scan">
                     <span class="icon">🔍</span> Scan PC
                 </a>
+                <a href="#" class="nav-item" data-target="security-baseline">
+                    <span class="icon">🛡️</span> Security & Fix
+                </a>
+                <a href="#" class="nav-item" data-target="network">
+                    <span class="icon">🌐</span> Network & Ports
+                </a>
+                <a href="#" class="nav-item" data-target="mitre">
+                    <span class="icon">🗺️</span> MITRE ATT&CK
+                </a>
+                <a href="#" class="nav-item" data-target="ai-advisor">
+                    <span class="icon">🤖</span> AI Advisor
+                </a>
+                <a href="#" class="nav-item" data-target="history">
+                    <span class="icon">📈</span> Scan History
+                </a>
+                <a href="#" class="nav-item" data-target="fleet">
+                    <span class="icon">🏢</span> Fleet Scanner
+                </a>
                 <a href="#" class="nav-item" data-target="inventory">
-                    <span class="icon">🖥️</span> System Inventory
+                    <span class="icon">🖥️</span> Inventory
                 </a>
                 <a href="#" class="nav-item" data-target="settings">
-                    <span class="icon">⚙️</span> Hardening & Settings
+                    <span class="icon">⚙️</span> Settings
                 </a>
             </nav>
             
             <div class="sidebar-footer">
                 <div class="server-status">
-                    <span class="status-dot online"></span> Web Server Active
+                    <span class="status-dot online"></span> Sentinel Active
                 </div>
             </div>
         </aside>
@@ -44,10 +95,10 @@
             <header class="main-header">
                 <div class="header-left">
                     <h1 id="page-title">Security Dashboard</h1>
-                    <p id="page-desc">Overview of your system's current exposure</p>
+                    <p id="page-desc">Overview of your system's current exposure and posture</p>
                 </div>
                 <div class="header-right">
-                    <span class="scan-mode-badge" id="global-mode-badge">Simulation Mode</span>
+                    <span class="scan-mode-badge" id="global-mode-badge">Live System Scan</span>
                 </div>
             </header>
 
@@ -56,27 +107,84 @@
                 
                 <!-- VIEW 1: DASHBOARD -->
                 <section class="view-panel active" id="view-dashboard">
-                    <!-- Stats Grid -->
-                    <div class="stats-grid">
-                        <div class="stat-card critical">
+                    <!-- Overall PC Security Posture Hero Card -->
+                    <div class="security-score-hero-card">
+                        <div class="score-circle-wrapper">
+                            <svg class="score-ring" width="140" height="140" viewBox="0 0 140 140">
+                                <circle class="score-ring-bg" cx="70" cy="70" r="58" stroke-width="10"></circle>
+                                <circle class="score-ring-fill" id="dash-score-ring" cx="70" cy="70" r="58" stroke-width="10" stroke-dasharray="364.4" stroke-dashoffset="364.4"></circle>
+                            </svg>
+                            <div class="score-center-content">
+                                <div class="score-percentage-value" id="dash-overall-score">--%</div>
+                                <div style="font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-top: 0.15rem;">Health</div>
+                            </div>
+                        </div>
+                        <div class="score-details-pane">
+                            <div class="score-title-row">
+                                <h3>Overall PC Security Health Index</h3>
+                                <span class="score-status-pill" id="dash-score-status-pill">Ready for Assessment</span>
+                            </div>
+                            <p class="score-description" id="dash-score-desc">
+                                Real-time composite security score correlating Windows CIS baseline policies, active CVE vulnerabilities, and network socket exposure.
+                            </p>
+                            <div class="score-metric-bars">
+                                <div class="metric-bar-item">
+                                    <div class="bar-header">
+                                        <span>🛡️ CIS/NIST Baseline Compliance</span>
+                                        <strong id="bar-val-baseline">--%</strong>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" id="bar-fill-baseline" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="metric-bar-item">
+                                    <div class="bar-header">
+                                        <span>🦠 Vulnerability Cleanliness</span>
+                                        <strong id="bar-val-vuln">--%</strong>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" id="bar-fill-vuln" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <div class="metric-bar-item">
+                                    <div class="bar-header">
+                                        <span>🌐 Network Surface Safety</span>
+                                        <strong id="bar-val-network">--%</strong>
+                                    </div>
+                                    <div class="bar-track">
+                                        <div class="bar-fill" id="bar-fill-network" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid (Clickable & Filterable) -->
+                    <div class="stats-grid" id="dashboard-stats-grid">
+                        <div class="stat-card critical" data-severity="Critical" title="Click to filter by Critical Risks">
                             <div class="stat-value" id="stat-critical">0</div>
                             <div class="stat-label">Critical Risks</div>
+                            <div class="stat-hint">Click to Filter</div>
                         </div>
-                        <div class="stat-card high">
+                        <div class="stat-card high" data-severity="High" title="Click to filter by High Risks">
                             <div class="stat-value" id="stat-high">0</div>
                             <div class="stat-label">High Risks</div>
+                            <div class="stat-hint">Click to Filter</div>
                         </div>
-                        <div class="stat-card medium">
+                        <div class="stat-card medium" data-severity="Medium" title="Click to filter by Medium Risks">
                             <div class="stat-value" id="stat-medium">0</div>
                             <div class="stat-label">Medium Risks</div>
+                            <div class="stat-hint">Click to Filter</div>
                         </div>
-                        <div class="stat-card low">
+                        <div class="stat-card low" data-severity="Low" title="Click to filter by Low Risks">
                             <div class="stat-value" id="stat-low">0</div>
                             <div class="stat-label">Low Risks</div>
+                            <div class="stat-hint">Click to Filter</div>
                         </div>
-                        <div class="stat-card mitigated">
+                        <div class="stat-card mitigated" data-severity="Mitigated" title="Click to filter by Mitigated Threats">
                             <div class="stat-value" id="stat-mitigated">0</div>
                             <div class="stat-label">Mitigated Threats</div>
+                            <div class="stat-hint">Click to Filter</div>
                         </div>
                     </div>
 
@@ -91,11 +199,42 @@
                                 <div class="spec-row"><strong>Installed Applications:</strong> <span id="snap-sw-count">-</span></div>
                                 <div class="spec-row"><strong>Applied Hotfixes:</strong> <span id="snap-patch-count">-</span></div>
                                 <div class="spec-row"><strong>Active Services:</strong> <span id="snap-svc-count">-</span></div>
+                                <div class="spec-row"><strong>Security Posture Score:</strong> <span id="snap-posture-score" style="color: #10b981; font-weight: bold;">-- / 100</span></div>
                             </div>
                         </div>
                         
                         <div class="panel-card alerts-list-card">
-                            <h3>Vulnerability Overview</h3>
+                            <div class="card-header-with-actions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                                <div>
+                                    <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                        Active Vulnerability Highlights
+                                        <span id="dash-filter-badge" class="filter-indicator-badge">All Findings</span>
+                                    </h3>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                    <select id="dash-sort-select" class="sort-dropdown">
+                                        <option value="score-desc">Sort: CVSS Score (High → Low)</option>
+                                        <option value="score-asc">Sort: CVSS Score (Low → High)</option>
+                                        <option value="severity-desc">Sort: Severity Level</option>
+                                        <option value="cve-asc">Sort: CVE Identifier</option>
+                                        <option value="comp-asc">Sort: Component Name</option>
+                                    </select>
+                                    <button class="btn btn-secondary btn-small" id="btn-view-in-scanner" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">
+                                        🔍 Open in Scanner
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Filter Chips Bar on Dashboard -->
+                            <div class="filter-controls" style="margin-bottom: 0.75rem;" id="dash-filter-chips">
+                                <button class="filter-chip active" data-filter="all">All</button>
+                                <button class="filter-chip chip-critical" data-filter="Critical">Critical</button>
+                                <button class="filter-chip chip-high" data-filter="High">High</button>
+                                <button class="filter-chip chip-medium" data-filter="Medium">Medium</button>
+                                <button class="filter-chip chip-low" data-filter="Low">Low</button>
+                                <button class="filter-chip chip-mitigated" data-filter="Mitigated">Mitigated</button>
+                            </div>
+
                             <div class="dashboard-vuln-list" id="dash-vuln-summary">
                                 <p class="placeholder-text">Run a scan to see your system's exposure profile.</p>
                             </div>
@@ -103,10 +242,10 @@
                     </div>
                 </section>
 
-                <!-- VIEW 2: SCAN PAGE (Double column) -->
+                <!-- VIEW 2: SCAN PAGE -->
                 <section class="view-panel" id="view-scan">
                     <div class="scan-grid">
-                        <!-- Left Column: Scan Trigger & Progress -->
+                        <!-- Left Column -->
                         <div class="scan-left-pane">
                             <div class="control-card">
                                 <h3>Vulnerability Assessment Engine</h3>
@@ -136,15 +275,31 @@
                             </div>
                         </div>
 
-                        <!-- Right Column: Findings Listing -->
+                        <!-- Right Column -->
                         <div class="scan-right-pane">
-                            <div class="findings-header">
-                                <h3>Active Exposure Profile</h3>
-                                <div class="filter-controls">
-                                    <button class="filter-chip active" onclick="filterFindings('all')">All</button>
-                                    <button class="filter-chip" onclick="filterFindings('Critical')">Critical</button>
-                                    <button class="filter-chip" onclick="filterFindings('High')">High</button>
-                                    <button class="filter-chip" onclick="filterFindings('Mitigated')">Mitigated</button>
+                            <div class="findings-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                                <div>
+                                    <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                        Active Exposure Profile
+                                        <span id="scan-filter-badge" class="filter-indicator-badge">All</span>
+                                    </h3>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                    <select id="scan-sort-select" class="sort-dropdown">
+                                        <option value="score-desc">Sort: CVSS Score (High → Low)</option>
+                                        <option value="score-asc">Sort: CVSS Score (Low → High)</option>
+                                        <option value="severity-desc">Sort: Severity Level</option>
+                                        <option value="cve-asc">Sort: CVE Identifier</option>
+                                        <option value="comp-asc">Sort: Component Name</option>
+                                    </select>
+                                    <div class="filter-controls" id="scan-filter-chips">
+                                        <button class="filter-chip active" data-filter="all">All</button>
+                                        <button class="filter-chip chip-critical" data-filter="Critical">Critical</button>
+                                        <button class="filter-chip chip-high" data-filter="High">High</button>
+                                        <button class="filter-chip chip-medium" data-filter="Medium">Medium</button>
+                                        <button class="filter-chip chip-low" data-filter="Low">Low</button>
+                                        <button class="filter-chip chip-mitigated" data-filter="Mitigated">Mitigated</button>
+                                    </div>
                                 </div>
                             </div>
                             
@@ -155,15 +310,307 @@
                     </div>
                 </section>
 
-                <!-- VIEW 3: SYSTEM INVENTORY -->
+                <!-- VIEW 3: SECURITY BASELINE & AUTO-REMEDIATE -->
+                <section class="view-panel" id="view-security-baseline">
+                    <!-- Baseline Stats Grid -->
+                    <div class="stats-grid" id="baseline-stats-grid" style="margin-bottom: 1.25rem;">
+                        <div class="stat-card critical" data-baseline-filter="FAIL" title="Click to filter Failed rules">
+                            <div class="stat-value" id="stat-base-failed">0</div>
+                            <div class="stat-label">Failed Rules</div>
+                            <div class="stat-hint">Click to Filter</div>
+                        </div>
+                        <div class="stat-card mitigated" data-baseline-filter="PASS" title="Click to filter Passed rules">
+                            <div class="stat-value" id="stat-base-passed">0</div>
+                            <div class="stat-label">Passed Checks</div>
+                            <div class="stat-hint">Click to Filter</div>
+                        </div>
+                        <div class="stat-card medium" data-baseline-filter="WARN" title="Click to filter Warnings">
+                            <div class="stat-value" id="stat-base-warn">0</div>
+                            <div class="stat-label">Warnings</div>
+                            <div class="stat-hint">Click to Filter</div>
+                        </div>
+                        <div class="stat-card" data-baseline-filter="all" style="border-color: #6366f1;">
+                            <div class="stat-value" id="stat-base-score" style="color: #6366f1;">100%</div>
+                            <div class="stat-label">Posture Score</div>
+                            <div class="stat-hint">Click to Show All</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panels" style="margin-bottom: 1rem;">
+                        <div class="panel-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+                            <div style="flex: 1; min-width: 260px;">
+                                <h3 style="margin: 0;">CIS / NIST Security Baseline & Remediation</h3>
+                                <p class="help-text" style="margin: 0.2rem 0 0 0;">Audit core Windows configuration rules and execute safe automated hardening.</p>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="baseline-search" class="search-box" style="width: 180px; padding: 0.35rem 0.6rem; font-size: 0.8rem;" placeholder="Search rules...">
+                                <select id="baseline-sort-select" class="sort-dropdown">
+                                    <option value="status-fail-first">Sort: Failed Rules First</option>
+                                    <option value="status-pass-first">Sort: Passed Rules First</option>
+                                    <option value="name-asc">Sort: Rule Name (A → Z)</option>
+                                    <option value="category-asc">Sort: Security Category</option>
+                                </select>
+                                <button class="btn btn-primary btn-small" id="btn-refresh-baseline">🔄 Re-Audit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Chips -->
+                    <div class="filter-controls" style="margin-bottom: 1rem;" id="baseline-filter-chips">
+                        <button class="filter-chip active" data-baseline-filter="all">All Rules</button>
+                        <button class="filter-chip chip-critical" data-baseline-filter="FAIL">Failed Rules</button>
+                        <button class="filter-chip chip-mitigated" data-baseline-filter="PASS">Passed Rules</button>
+                        <button class="filter-chip chip-medium" data-baseline-filter="WARN">Warnings</button>
+                    </div>
+
+                    <div class="findings-list" id="baseline-checks-container">
+                        <p class="placeholder-text">Auditing endpoint security baselines...</p>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: NETWORK & LISTENING PORTS -->
+                <section class="view-panel" id="view-network">
+                    <!-- Network Stats Grid -->
+                    <div class="stats-grid" id="network-stats-grid" style="margin-bottom: 1.25rem;">
+                        <div class="stat-card critical" data-port-filter="High" title="Click to filter High / Critical Risk Ports">
+                            <div class="stat-value" id="stat-ports-high">0</div>
+                            <div class="stat-label">High Risk Ports</div>
+                            <div class="stat-hint">Click to Filter</div>
+                        </div>
+                        <div class="stat-card medium" data-port-filter="Medium" title="Click to filter Medium Risk Ports">
+                            <div class="stat-value" id="stat-ports-medium">0</div>
+                            <div class="stat-label">Medium Risk Ports</div>
+                            <div class="stat-hint">Click to Filter</div>
+                        </div>
+                        <div class="stat-card low" data-port-filter="Low" title="Click to filter Low / Info Ports">
+                            <div class="stat-value" id="stat-ports-low">0</div>
+                            <div class="stat-label">Standard Ports</div>
+                            <div class="stat-hint">Click to Filter</div>
+                        </div>
+                        <div class="stat-card" data-port-filter="all" style="border-color: #38bdf8;">
+                            <div class="stat-value" id="stat-ports-total" style="color: #38bdf8;">0</div>
+                            <div class="stat-label">Total Listening</div>
+                            <div class="stat-hint">Click to Show All</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panels" style="margin-bottom: 1rem;">
+                        <div class="panel-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+                            <div style="flex: 1; min-width: 260px;">
+                                <h3 style="margin: 0;">Active Listening Ports & Sockets</h3>
+                                <p class="help-text" style="margin: 0.2rem 0 0 0;">Inspect open TCP sockets, correlate bound processes, and evaluate network risk.</p>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="ports-search" class="search-box" style="width: 180px; padding: 0.35rem 0.6rem; font-size: 0.8rem;" placeholder="Search port, process...">
+                                <select id="ports-sort-select" class="sort-dropdown">
+                                    <option value="risk-desc">Sort: Risk Level (High → Low)</option>
+                                    <option value="port-asc">Sort: Port Number (Ascending)</option>
+                                    <option value="port-desc">Sort: Port Number (Descending)</option>
+                                    <option value="proc-asc">Sort: Process Name (A → Z)</option>
+                                </select>
+                                <button class="btn btn-secondary btn-small" id="btn-refresh-ports">🔄 Refresh</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Chips -->
+                    <div class="filter-controls" style="margin-bottom: 1rem;" id="ports-filter-chips">
+                        <button class="filter-chip active" data-port-filter="all">All Ports</button>
+                        <button class="filter-chip chip-critical" data-port-filter="High">High / Critical Risk</button>
+                        <button class="filter-chip chip-medium" data-port-filter="Medium">Medium Risk</button>
+                        <button class="filter-chip chip-low" data-port-filter="Low">Low / Standard</button>
+                    </div>
+
+                    <div class="inventory-table-wrapper active">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Port</th>
+                                    <th>Bind Address</th>
+                                    <th>Service Description</th>
+                                    <th>Process Name (PID)</th>
+                                    <th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-ports">
+                                <tr><td colspan="5" class="tbl-placeholder">Loading open listening ports...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW 5: MITRE ATT&CK MATRIX & ATTACK PATH -->
+                <section class="view-panel" id="view-mitre">
+                    <div class="attack-chain-container" id="attack-chain-box">
+                        <h3 style="color: #f87171; margin-bottom: 0.5rem;" id="attack-scenario-title">Adversary Attack Path Simulation</h3>
+                        <p class="help-text" id="attack-scenario-summary">Analyzing attack chaining possibilities across discovered flaws...</p>
+                        <div id="attack-steps-list" style="margin-top: 1rem;"></div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 0.5rem;">MITRE ATT&CK Enterprise Matrix Mapping</h3>
+                    <p class="help-text">Discovered vulnerabilities and failed baselines categorized by adversary tactics.</p>
+                    
+                    <div class="mitre-grid" id="mitre-tactics-grid">
+                        <p class="placeholder-text">Run an assessment to generate MITRE ATT&CK mapping.</p>
+                    </div>
+                </section>
+
+                <!-- VIEW 6: AI SECURITY COPILOT CHAT -->
+                <section class="view-panel" id="view-ai-advisor">
+                    <!-- AI Engine Selector Toolbar -->
+                    <div class="ai-provider-toolbar" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.85rem 1.25rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                            <span style="font-weight: 700; font-size: 0.88rem; color: #f8fafc;">🤖 AI Copilot Model:</span>
+                            <select id="ai-provider-select" class="sort-dropdown" style="font-size: 0.82rem; padding: 0.35rem 0.75rem;">
+                                <option value="auto">Auto (Best Available)</option>
+                                <option value="gemini">✨ Google Gemini (Free Tier)</option>
+                                <option value="openai">🧠 OpenAI (ChatGPT / GPT-4o-mini)</option>
+                                <option value="groq">⚡ Groq Cloud (Free Llama 3)</option>
+                                <option value="ollama">💻 Local Ollama (Offline)</option>
+                                <option value="builtin">📦 Built-in Offline Security Engine</option>
+                            </select>
+                            <input type="password" id="ai-api-key-input" class="search-box" style="width: 200px; font-size: 0.8rem; padding: 0.35rem 0.6rem;" placeholder="API Key (Optional / Free)...">
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <button class="btn btn-secondary btn-small" id="btn-clear-chat" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">
+                                🗑️ Clear Conversation
+                            </button>
+                            <span class="badge" id="ai-active-provider-badge" style="background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.4); padding: 0.3rem 0.7rem; font-size: 0.78rem;">
+                                💡 Copilot: Ready
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Chat Container -->
+                    <div class="ai-chat-card-container">
+                        <!-- Chat Conversation Thread -->
+                        <div class="chat-thread-container" id="chat-thread-box">
+                            <!-- Assistant Welcome Message -->
+                            <div class="chat-msg-row assistant-row">
+                                <div class="chat-avatar">🛡️</div>
+                                <div class="chat-bubble assistant-bubble">
+                                    <div class="bubble-header">
+                                        <strong>WinVulnScope AI Security Copilot</strong>
+                                        <span class="bubble-badge">Live Telemetry Connected</span>
+                                    </div>
+                                    <div class="bubble-text">
+                                        Hello! I am your interactive AI Cyber Defense Assistant. I have live awareness of your endpoint's configuration, active CVE vulnerabilities, and CIS baseline compliance.
+                                        <br><br>
+                                        You can chat with me in natural language, ask follow-up questions, get explanations for any security flaw, or ask me to generate customized PowerShell remediation scripts!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Prompt Suggestion Pills -->
+                        <div class="chat-quick-prompts" id="chat-quick-prompts">
+                            <span class="prompt-chip" onclick="sendQuickPrompt('How do I fix the PrintNightmare vulnerability on this machine?')">🖨️ Fix PrintNightmare</span>
+                            <span class="prompt-chip" onclick="sendQuickPrompt('Explain why SMBv1 is dangerous and how to disable it safely')">🛡️ Deprecate SMBv1</span>
+                            <span class="prompt-chip" onclick="sendQuickPrompt('Analyze my machine\'s highest CVSS risk and give me a fix')">🦠 Fix Highest CVE Risk</span>
+                            <span class="prompt-chip" onclick="sendQuickPrompt('How do I harden UAC (User Account Control) via PowerShell?')">🔒 UAC Hardening</span>
+                            <span class="prompt-chip" onclick="sendQuickPrompt('What open network ports are considered high risk?')">🌐 Port Risk Audit</span>
+                        </div>
+
+                        <!-- Chat Input Box -->
+                        <div class="chat-input-toolbar">
+                            <textarea id="chat-user-input" rows="2" placeholder="Message your AI Security Copilot (Press Enter to send, Shift+Enter for new line)..."></textarea>
+                            <button id="btn-send-chat" class="btn btn-primary btn-chat-send">
+                                🚀 Send
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 7: SCAN HISTORY & POSTURE DRIFT -->
+                <section class="view-panel" id="view-history">
+                    <div class="history-drift-card" style="margin-bottom: 1.25rem;">
+                        <div>
+                            <h3>Continuous Security Posture Drift</h3>
+                            <p class="help-text" id="drift-summary-text">Tracking posture score trajectory across historical assessment runs.</p>
+                        </div>
+                        <div class="drift-badge positive" id="drift-badge">+0.0%</div>
+                    </div>
+
+                    <div class="dashboard-panels" style="margin-bottom: 1rem;">
+                        <div class="panel-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                            <div class="filter-controls" id="history-filter-chips">
+                                <button class="filter-chip active" data-history-filter="all">All Runs</button>
+                                <button class="filter-chip" data-history-filter="Live">Live Scans</button>
+                                <button class="filter-chip" data-history-filter="Simulated">Simulated Scans</button>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="history-search" class="search-box" style="width: 180px; padding: 0.35rem 0.6rem; font-size: 0.8rem;" placeholder="Search history...">
+                                <select id="history-sort-select" class="sort-dropdown">
+                                    <option value="id-desc">Sort: Newest First</option>
+                                    <option value="id-asc">Sort: Oldest First</option>
+                                    <option value="score-desc">Sort: Posture Score (High → Low)</option>
+                                    <option value="vulns-desc">Sort: Active Vulns (High → Low)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-table-wrapper active">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Scan ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Mode</th>
+                                    <th>Total Vulns</th>
+                                    <th>Active</th>
+                                    <th>Mitigated</th>
+                                    <th>Critical / High</th>
+                                    <th>Posture Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-history">
+                                <tr><td colspan="8" class="tbl-placeholder">Loading historical scans...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW 8: FLEET SUBNET SCANNER -->
+                <section class="view-panel" id="view-fleet">
+                    <div class="dashboard-panels" style="margin-bottom: 1.5rem;">
+                        <div class="panel-card" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                            <div style="flex: 1; min-width: 250px;">
+                                <h3>Distributed Fleet & Subnet Prober</h3>
+                                <p class="help-text">Scan an IP subnet range for live endpoints, open SMB/RDP ports, and aggregate fleet posture.</p>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <input type="text" id="fleet-subnet-input" value="127.0.0.1/32" placeholder="e.g. 192.168.1.0/24" style="background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 0.5rem 0.75rem; color: white; width: 180px;">
+                                <button class="btn btn-primary" id="btn-start-fleet-scan">🚀 Scan Fleet</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="fleet-summary-bar" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Discovered Hosts: <strong id="fleet-live-count">0</strong></span>
+                        <span>Fleet Security Health: <strong id="fleet-health-status" style="color: #10b981;">Ready</strong></span>
+                    </div>
+
+                    <div class="fleet-grid" id="fleet-nodes-container">
+                        <p class="placeholder-text">Enter a subnet CIDR and click "Scan Fleet" to discover network nodes.</p>
+                    </div>
+                </section>
+
+                <!-- VIEW 9: SYSTEM INVENTORY -->
                 <section class="view-panel" id="view-inventory">
-                    <div class="inventory-controls">
+                    <div class="inventory-controls" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
                         <div class="sub-tab-group">
                             <button class="sub-tab active" data-sub="software">Installed Software</button>
                             <button class="sub-tab" data-sub="hotfixes">Applied Hotfixes</button>
                             <button class="sub-tab" data-sub="services">Active Services</button>
                         </div>
-                        <input type="text" class="search-box" id="inventory-search" placeholder="Search components...">
+                        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                            <input type="text" class="search-box" id="inventory-search" placeholder="Search name, version, ID..." style="width: 220px;">
+                            <select id="inventory-sort-select" class="sort-dropdown">
+                                <option value="name-asc">Sort: Name (A → Z)</option>
+                                <option value="name-desc">Sort: Name (Z → A)</option>
+                            </select>
+                        </div>
                     </div>
                     
                     <div class="inventory-grid-container">
@@ -217,7 +664,7 @@
                     </div>
                 </section>
 
-                <!-- VIEW 4: SETTINGS PANEL -->
+                <!-- VIEW 10: SETTINGS PANEL -->
                 <section class="view-panel" id="view-settings">
                     <div class="settings-grid">
                         
@@ -243,26 +690,46 @@
                                 <label for="setting-api-key">NVD REST API Key (Optional):</label>
                                 <input type="password" id="setting-api-key" placeholder="Enter NVD Developer API Key">
                             </div>
-                            <button class="btn btn-secondary btn-small" id="btn-sync-nvd">
-                                🔄 Manual NVD Cache Sync
-                            </button>
+                            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                                <button class="btn btn-secondary btn-small" id="btn-sync-nvd">
+                                    🔄 Manual NVD Cache Sync
+                                </button>
+                                <button class="btn btn-primary btn-small" id="btn-sync-cisa" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);">
+                                    ⚡ Ingest All CISA Known Exploited CVEs
+                                </button>
+                            </div>
                         </div>
                         
-                        <!-- SMTP / Alerts Configuration -->
+                        <!-- Webhook & Notifications Card -->
                         <div class="settings-card">
-                            <h3>Email & Desktop Notifications (SMTP)</h3>
+                            <h3>Webhook & Email Alerts</h3>
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="setting-webhook-enabled">
+                                    <span class="checkmark"></span>
+                                    Enable Discord / Slack / Teams Webhook Alerts
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="setting-webhook-url">Webhook URL Endpoint:</label>
+                                <input type="text" id="setting-webhook-url" placeholder="https://discord.com/api/webhooks/...">
+                            </div>
+                            <button class="btn btn-secondary btn-small" id="btn-test-webhook" style="margin-bottom: 1.5rem;">
+                                📡 Send Test Webhook Alert
+                            </button>
+                            <hr class="card-divider">
                             <div class="form-group row">
                                 <label class="checkbox-container">
                                     <input type="checkbox" id="setting-toast-enabled">
                                     <span class="checkmark"></span>
-                                    Enable Windows Desktop Toast Notifications
+                                    Windows Desktop Toast Notifications
                                 </label>
                             </div>
                             <div class="form-group row">
                                 <label class="checkbox-container">
                                     <input type="checkbox" id="setting-email-enabled">
                                     <span class="checkmark"></span>
-                                    Enable Automated Email Alerts
+                                    Enable Automated Email Alerts (SMTP)
                                 </label>
                             </div>
                             <div class="form-group">
@@ -270,11 +737,7 @@
                                 <input type="text" id="setting-smtp-server" placeholder="e.g. smtp.gmail.com">
                             </div>
                             <div class="form-group">
-                                <label for="setting-smtp-port">SMTP Server Connection Port:</label>
-                                <input type="number" id="setting-smtp-port" placeholder="e.g. 587">
-                            </div>
-                            <div class="form-group">
-                                <label for="setting-sender-email">Sender Email Account Address:</label>
+                                <label for="setting-sender-email">Sender Email Address:</label>
                                 <input type="email" id="setting-sender-email" placeholder="e.g. alerts@company.com">
                             </div>
                             <div class="form-group">
@@ -286,7 +749,7 @@
                                 <input type="email" id="setting-receiver-email" placeholder="e.g. admin@company.com">
                             </div>
                             <button class="btn btn-secondary btn-small" id="btn-test-email">
-                                ✉️ Send Test Connection Alert
+                                ✉️ Send Test SMTP Alert
                             </button>
                         </div>
                         
@@ -336,7 +799,10 @@
     <div class="modal-overlay" id="vuln-modal">
         <div class="modal-card">
             <div class="modal-header">
-                <h2 id="modal-cve-id">CVE-2017-0144</h2>
+                <div>
+                    <h2 id="modal-cve-id">CVE-2023-21716</h2>
+                    <span id="modal-component-badge" style="font-size: 0.85rem; color: #94a3b8; font-weight: 500;">Component: Microsoft Teams</span>
+                </div>
                 <button class="modal-close" id="btn-close-modal">&times;</button>
             </div>
             
@@ -346,19 +812,28 @@
                     <span class="modal-score" id="modal-score">CVSS: 9.8</span>
                     <span class="modal-status" id="modal-status">Active</span>
                 </div>
-                
-                <div class="modal-section">
-                    <h4>Component Details</h4>
-                    <p id="modal-component">-</p>
+
+                <!-- 1. NON-TECHNICAL PLAIN ENGLISH EXPLANATION -->
+                <div class="modal-section plain-english-box">
+                    <h4>💡 What Does This Mean in Plain English? (For Non-Technical Users)</h4>
+                    <p id="modal-plain-english" style="white-space: pre-line; line-height: 1.6; color: #f1f5f9;">-</p>
+                    <div style="margin-top: 0.75rem; padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; border-radius: 6px;">
+                        <strong style="color: #fca5a5;">⚠️ Real-World Risk & Impact:</strong>
+                        <span id="modal-impact" style="color: #cbd5e1; margin-left: 0.35rem;">-</span>
+                    </div>
+                </div>
+
+                <!-- 2. NON-TECHNICAL STEP-BY-STEP REMEDIATION GUIDE -->
+                <div class="modal-section step-by-step-box">
+                    <h4>🛠️ Step-by-Step Fix Guide (What You Should Do Now)</h4>
+                    <div id="modal-non-tech-steps" class="step-list">
+                        <!-- Dynamic Steps -->
+                    </div>
                 </div>
                 
-                <div class="modal-section">
-                    <h4>Vulnerability Description</h4>
-                    <p id="modal-desc">-</p>
-                </div>
-                
+                <!-- 3. TECHNICAL ROOT CAUSE & CWE DETAILS -->
                 <div class="modal-section cwe-box">
-                    <h4>Root Cause Weakness Analysis (Explainable Security)</h4>
+                    <h4>🧠 Technical Root Cause Analysis (Explainable Security)</h4>
                     <h5 id="modal-cwe-id-name">CWE-119: Buffer Overflow</h5>
                     <p id="modal-cwe-desc">-</p>
                     <div class="cwe-edu-box" id="modal-cwe-edu">
@@ -366,10 +841,20 @@
                     </div>
                 </div>
                 
+                <!-- 4. MITIGATION CHECKLIST -->
                 <div class="modal-section">
-                    <h4>Actionable Hardening & Mitigation Checklist</h4>
+                    <h4>🛡️ System Hardening & Configuration Mitigation</h4>
                     <div class="mit-list" id="modal-mit-list">
                         <!-- Dynamic Mitigations -->
+                    </div>
+                </div>
+
+                <!-- 5. VERIFIED EXTERNAL LEARNING & RESEARCH LINKS -->
+                <div class="modal-section links-box">
+                    <h4>📚 Read More & Verified Educational Resources</h4>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.75rem;">Official vendor advisories, MITRE knowledge bases, and NIST government CVE entries:</p>
+                    <div class="links-list" id="modal-links-list">
+                        <!-- Dynamic Links -->
                     </div>
                 </div>
             </div>
